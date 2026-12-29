@@ -2,30 +2,29 @@ import { squadUsage } from "#lib/rules/squads.js";
 import { fplService } from "#lib/server/fpl-service.js";
 import type { PageServerLoad } from "./$types";
 
-const WEEKS = 5;
-
-export const load: PageServerLoad = async () => {
+/** `?gw=12` shows one gameweek; anything else shows the season so far. */
+export const load: PageServerLoad = async ({ url }) => {
   const { leagues, book } = await fplService.leagues();
-  const gws = Array.from({ length: 38 }, (_, index) => index + 1)
-    .filter(book.isFinished)
-    .slice(-WEEKS);
-
-  const squads = await Promise.all(
-    leagues
-      .flatMap((league) => league.teams)
-      .map(async ({ entryId }) => {
-        const weeks = await Promise.all(
-          gws.map(async (gw) => {
-            const [picks, points] = await Promise.all([
-              fplService.picks(entryId, gw),
-              fplService.playerPoints(gw)
-            ]);
-            return { picks: picks.data, points: points.data };
-          })
-        );
-        return { entryId, ...squadUsage(weeks) };
-      })
+  const played = Array.from({ length: 38 }, (_, index) => index + 1).filter(
+    (gw) => book.status(gw) !== "scheduled"
   );
 
-  return { gws, squads: squads.sort((a, b) => b.started - a.started) };
+  const asked = Number(url.searchParams.get("gw"));
+  const gw = played.includes(asked) ? asked : 0;
+  const shown = gw ? [gw] : played;
+
+  const teams = leagues.flatMap((league) => league.teams.map((team) => team.entryId));
+  const weeks = await Promise.all(shown.map((week) => fplService.squadPoints(teams, week)));
+
+  return {
+    gw,
+    lastGw: played.at(-1) ?? 0,
+    live: shown.some((week) => book.status(week) === "live"),
+    squads: teams
+      .map((entryId) => ({
+        entryId,
+        ...squadUsage(weeks.map((week) => week.data[entryId] ?? { started: 0, benched: 0 }))
+      }))
+      .sort((a, b) => b.started - a.started)
+  };
 };

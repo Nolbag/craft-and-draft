@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { blooperLeague, managerOfTheYear } from "#lib/rules/awards.js";
 import { marketReport } from "#lib/rules/market.js";
 import { buildScoreBook } from "#lib/rules/scores.js";
-import { squadUsage } from "#lib/rules/squads.js";
+import { squadUsage, squadWeek } from "#lib/rules/squads.js";
 import { season } from "#lib/season.js";
 import { byOrder, makeLeagues } from "./fixtures.js";
 
@@ -61,11 +61,15 @@ describe("squad usage", () => {
       { player: 1, starting: true },
       { player: 2, starting: false }
     ];
-    expect(squadUsage([{ picks, points: { 1: 9, 2: 1 } }])).toEqual({
-      started: 9,
-      benched: 1,
-      efficiency: 90
-    });
+    expect(squadWeek(picks, { 1: 9, 2: 1 })).toEqual({ started: 9, benched: 1 });
+  });
+
+  it("adds up the gameweeks", () => {
+    const weeks = [
+      { started: 9, benched: 1 },
+      { started: 6, benched: 4 }
+    ];
+    expect(squadUsage(weeks)).toEqual({ started: 15, benched: 5, efficiency: 75 });
     expect(squadUsage([]).efficiency).toBeNull();
   });
 });

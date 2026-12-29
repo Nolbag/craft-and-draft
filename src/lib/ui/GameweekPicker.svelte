@@ -1,17 +1,27 @@
 <script lang="ts">
   import { goto } from "$app/navigation";
 
-  let { gw, first = 1, last = 38 }: { gw: number; first?: number; last?: number } = $props();
+  interface Props {
+    gw: number;
+    first?: number;
+    last?: number;
+    /** Adds a choice covering every gameweek, shown when `gw` is 0. */
+    allLabel?: string;
+  }
+
+  let { gw, first = 1, last = 38, allLabel }: Props = $props();
+
+  let lowest = $derived(allLabel ? 0 : first);
 
   let weeks = $derived(Array.from({ length: last - first + 1 }, (_, index) => first + index));
-  const show = (week: number) => goto(`?gw=${week}`, { reset: false });
+  const show = (week: number) => goto(week ? `?gw=${week}` : "?", { reset: false });
 </script>
 
 <div class="field has-addons">
   <div class="control">
     <button
       class="button"
-      disabled={gw <= first}
+      disabled={gw <= lowest}
       aria-label="Previous gameweek"
       onclick={() => show(gw - 1)}
     >
@@ -26,6 +36,7 @@
         value={gw}
         onchange={(event) => show(Number(event.currentTarget.value))}
       >
+        {#if allLabel}<option value={0}>{allLabel}</option>{/if}
         {#each weeks as week (week)}<option value={week}>Gameweek {week}</option>{/each}
       </select>
     </div>

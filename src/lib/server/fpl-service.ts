@@ -1,5 +1,6 @@
 import { error } from "@sveltejs/kit";
 import { buildScoreBook } from "#lib/rules/scores.js";
+import { squadWeek, type SquadPoints } from "#lib/rules/squads.js";
 import { season } from "#lib/season.js";
 import { divisions, type Division, type Pick, type PlayerPoints } from "#lib/types/fpl-types.js";
 import * as api from "#lib/server/fpl-api.js";
@@ -66,7 +67,19 @@ export const fplService = {
     byGameweek<PlayerPoints>(`points/${gw}`, gw, () => api.fetchPlayerPoints(gw)),
 
   picks: (entryId: number, gw: number) =>
-    byGameweek<Pick[]>(`picks/${entryId}/${gw}`, gw, () => api.fetchPicks(entryId, gw))
+    byGameweek<Pick[]>(`picks/${entryId}/${gw}`, gw, () => api.fetchPicks(entryId, gw)),
+
+  /** Every team's started and benched points, saved as one record per gameweek. */
+  squadPoints: (entryIds: number[], gw: number) =>
+    byGameweek<Record<number, SquadPoints>>(`squads/${gw}`, gw, async () => {
+      const [points, picks] = await Promise.all([
+        api.fetchPlayerPoints(gw),
+        Promise.all(entryIds.map((entryId) => api.fetchPicks(entryId, gw)))
+      ]);
+      return Object.fromEntries(
+        entryIds.map((entryId, index) => [entryId, squadWeek(picks[index], points)])
+      );
+    })
 };
 
 /** Once the next gameweek has begun, a gameweek's points and line-ups are saved for good. */

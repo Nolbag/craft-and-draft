@@ -6,19 +6,19 @@ There is no database, no login and no secrets: everything comes from the public 
 
 ## Pages
 
-| Route                               | Shows                                                   |
-| ----------------------------------- | ------------------------------------------------------- |
-| `/`                                 | Current gameweek scores, leaders and the next cup round |
-| `/league/[division]`                | League table (`premier` or `championship`)              |
-| `/fixtures/[division]`              | Fixtures by gameweek                                    |
-| `/fixtures/[division]/[gw]/[match]` | Both line-ups for a match                               |
-| `/champions-league`                 | Group table, group matches and knockouts                |
-| `/cup`                              | Cup draw, rounds and replays                            |
-| `/awards`                           | Manager of the Year and Blooper League                  |
-| `/market/[division]`                | Waivers, free agents and trades                         |
-| `/players`                          | Player search, with owners in both leagues              |
-| `/squads`                           | Points started and benched over the last five gameweeks |
-| `/draft/[division]`                 | Every draft pick                                        |
+| Route                               | Shows                                                     |
+| ----------------------------------- | --------------------------------------------------------- |
+| `/`                                 | Current gameweek scores, leaders and the next cup round   |
+| `/league/[division]`                | League table (`premier` or `championship`)                |
+| `/fixtures/[division]`              | Fixtures by gameweek                                      |
+| `/fixtures/[division]/[gw]/[match]` | Both line-ups for a match                                 |
+| `/champions-league`                 | Group table, group matches and knockouts                  |
+| `/cup`                              | Cup draw, rounds and replays                              |
+| `/awards`                           | Manager of the Year and Blooper League                    |
+| `/market/[division]`                | Waivers, free agents and trades                           |
+| `/players`                          | Player search, with owners in both leagues                |
+| `/squads`                           | Points started and benched for the season or one gameweek |
+| `/draft/[division]`                 | Every draft pick                                          |
 
 ## Where things live
 

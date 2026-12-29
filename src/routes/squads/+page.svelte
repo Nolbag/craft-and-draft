@@ -1,5 +1,6 @@
 <script lang="ts">
   import Card from "#lib/ui/Card.svelte";
+  import GameweekPicker from "#lib/ui/GameweekPicker.svelte";
   import Heading from "#lib/ui/Heading.svelte";
   import TeamName from "#lib/ui/TeamName.svelte";
   import type { PageProps } from "./$types";
@@ -9,12 +10,15 @@
 
 <Heading title="Squad usage" subtitle="Points played and points left on the bench" />
 
-{#if data.gws.length}
+{#if data.lastGw}
+  <GameweekPicker gw={data.gw} last={data.lastGw} allLabel="Season to date" />
+
   <Card
-    title={data.gws.length > 1
-      ? `Gameweeks ${data.gws[0]} to ${data.gws.at(-1)}`
-      : `Gameweek ${data.gws[0]}`}
+    title={data.gw ? `Gameweek ${data.gw}` : `Season to date (to gameweek ${data.lastGw})`}
     icon="fa-chair"
+    note={data.live
+      ? "Includes the gameweek in play, so these points can still change."
+      : undefined}
   >
     <div class="table-container">
       <table class="table is-hoverable">
@@ -40,5 +44,5 @@
     </div>
   </Card>
 {:else}
-  <p class="notification">Squad usage appears once a gameweek has finished.</p>
+  <p class="notification">Squad usage appears once the season starts.</p>
 {/if}
