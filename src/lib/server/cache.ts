@@ -47,7 +47,7 @@ export function live<T>(key: string, ttl: number, load: () => Promise<T>): Promi
       }
       return { ...fresh, stale: false };
     } catch (cause) {
-      console.error(`FPL request failed for ${key}`, cause);
+      console.error(`Request failed for ${key}`, cause);
       const fallback = held ?? (await readSaved<Cached<T>>(key));
       if (!fallback) throw cause;
       memory.set(key, fallback);

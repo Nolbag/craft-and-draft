@@ -36,7 +36,46 @@ export const season = {
       { name: "Semi-finals", gw: 29, replayGw: 30 },
       { name: "Final", gw: 31, replayGw: 32 }
     ]
-  }
+  },
+
+  /** The predictions spreadsheet: the long ID in its "Publish to web" link, and its tabs. */
+  predictions: {
+    sheet: "2PACX-1vT7IQTk-dc6y8PT13Va1oAIOYo1wgIAjBxNU8BQvLCEGn-G0ZJnQquPQnAnnX9OQYPwNlkVWlcQ7hW6",
+    leaderboardGid: 386769192,
+    questionsGid: 2123067206
+  },
+
+  /** Other sites' games, embedded on the Games page. */
+  games: [
+    {
+      id: "fotmob",
+      name: "FotMob predictions league",
+      site: "FotMob",
+      about: "Weekly score predictions, with the league table.",
+      href: "https://predict.fotmob.com/472627?leagueId=281509&leagueWeek=tota",
+      height: 800
+    },
+    {
+      id: "longshots",
+      name: "Longshots league",
+      site: "Longshots",
+      about: "The daily game. Sign in to see the standings.",
+      href: "https://longshots.app/?league=MJJZHY",
+      height: 750
+    }
+  ]
+};
+
+/** The history spreadsheet carries on from season to season. */
+export const history = {
+  sheet: "2PACX-1vQs1l2899BsWQKhYC3iU3os-ipuKn_vJlAX_UFKyzZAEJtnxjtvszomUSPLGJg6TV7fJqfrv1YL1zdb",
+  tabs: [
+    { name: "Premier", gid: 0 },
+    { name: "Championship", gid: 1847577977 },
+    { name: "Champions League", gid: 1562841751 },
+    { name: "Season predictions", gid: 1630235838 },
+    { name: "International tournaments", gid: 2032019109 }
+  ]
 };
 
 export type Season = typeof season;

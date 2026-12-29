@@ -17,8 +17,12 @@
   color: #fff;
 }
 @media (min-width: 1024px) {
-  .navbar.is-primary .navbar-item {
+  .navbar.is-primary .navbar-item,
+  .navbar.is-primary .navbar-link {
     color: #fff;
+  }
+  .navbar.is-primary .navbar-dropdown .navbar-item {
+    color: var(--bulma-text);
   }
 }
 
@@ -36,8 +40,14 @@
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
-.table th.num {
+/* :not([align]) matches Bulma's own heading rule, which would otherwise align these left. */
+.table th.num:not([align]) {
+  text-align: right;
   white-space: normal;
+}
+/* A leading position column is only as wide as its numbers. */
+.table .num:first-child {
+  width: 1%;
 }
 .table-container {
   margin-bottom: 0;

@@ -2,7 +2,7 @@
 
 Scores, tables, cups and the transfer market for the two Craft & Draft FPL Draft leagues, in one SvelteKit app. It is a first draft of a replacement for the Streamlit apps in [1jnolan/draft](https://github.com/1jnolan/draft).
 
-There is no database, no login and no secrets: everything comes from the public FPL Draft API.
+There is no database, no login and no secrets: scores come from the public FPL Draft API, and predictions and history from two published Google Sheets.
 
 ## Pages
 
@@ -19,6 +19,9 @@ There is no database, no login and no secrets: everything comes from the public 
 | `/players`                          | Player search, with owners in both leagues                |
 | `/squads`                           | Points started and benched for the season or one gameweek |
 | `/draft/[division]`                 | Every draft pick                                          |
+| `/games`                            | Season predictions, FotMob and Longshots                  |
+| `/history`                          | Past winners                                              |
+| `/rules`                            | The agreed rules                                          |
 
 ## Where things live
 
@@ -26,6 +29,8 @@ There is no database, no login and no secrets: everything comes from the public 
 - `src/lib/rules`: competition rules as plain functions. No fetching and no HTML, so they are easy to test.
 - `src/lib/server/fpl-api.ts`: the only file that knows the shape of FPL's responses.
 - `src/lib/server/fpl-service.ts`: what pages call to get data, with caching.
+- `src/lib/server/sheets.ts`: reads the Google Sheets. Edits to a sheet show up within about 10 minutes.
+- `src/routes/rules/+page.svelte`: the text of the agreed rules.
 - `src/lib/ui`: shared components.
 
 Teams are always identified by FPL `entry_id`, never by name, because names can change mid-season.
