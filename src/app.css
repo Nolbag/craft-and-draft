@@ -1,0 +1,55 @@
+:root {
+  --bulma-primary-h: 275deg;
+  --bulma-primary-s: 68%;
+  --bulma-primary-l: 32%;
+  --bulma-link-h: 275deg;
+  --bulma-link-s: 60%;
+  --bulma-link-l: 42%;
+  --bulma-body-font-size: 1rem;
+}
+
+.navbar.is-primary {
+  --bulma-navbar-item-color: #fff;
+  --bulma-navbar-burger-color: #fff;
+}
+.navbar.is-primary .navbar-brand .navbar-item,
+.navbar.is-primary .navbar-burger {
+  color: #fff;
+}
+@media (min-width: 1024px) {
+  .navbar.is-primary .navbar-item {
+    color: #fff;
+  }
+}
+
+/* Tables: tight enough for phones, numbers aligned. */
+.table {
+  width: 100%;
+  margin-bottom: 0;
+}
+.table th,
+.table td {
+  vertical-align: middle;
+}
+.table .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.table th.num {
+  white-space: normal;
+}
+.table-container {
+  margin-bottom: 0;
+}
+
+@media (max-width: 600px) {
+  .table th,
+  .table td {
+    padding: 0.5em 0.3em;
+    font-size: 0.8125rem;
+  }
+  .hide-on-phone {
+    display: none;
+  }
+}
